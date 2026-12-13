@@ -1,5 +1,5 @@
-import DCQL_Agent
-import DCQL_Pong
+from DCQL import agent, MODEL_PATH, HISTORY_PLOT_PATH
+from DCQL import pong
 import numpy as np
 import torch
 
@@ -15,7 +15,7 @@ IMG_HEIGHT = 40
 IMG_WIDTH = 40
 IMG_HISTORY = 4
 
-DCQL_Pong.FPS = 0   # eğitimde kare hızı sınırı olmasın (clock.tick(0) beklemez)
+pong.FPS = 0   # eğitimde kare hızı sınırı olmasın (clock.tick(0) beklemez)
 
 
 def RescaleIntensity(img):
@@ -46,10 +46,10 @@ def ProcessGameImage(RawImage):
 def TrainExperiment():
     TrainHistory = []
 
-    TheGame = DCQL_Pong.PongGame()
+    TheGame = pong.PongGame()
     TheGame.InitialDisplay()
 
-    TheAgent = DCQL_Agent.Agent()
+    TheAgent = agent.Agent()
 
     BestAction = 0
     [InitialScore, InitialScreenImage] = TheGame.PlayNextMove(BestAction)
@@ -77,12 +77,12 @@ def TrainExperiment():
             print("Train time:", i, " Game score:", TheGame.GScore, " Epsilon:", TheAgent.epsilon)
             TrainHistory.append(TheGame.GScore)
 
-    torch.save(TheAgent.model.state_dict(), "DCQL_Pong_model.pt")
+    torch.save(TheAgent.model.state_dict(), MODEL_PATH)
 
     plt.plot(np.arange(len(TrainHistory)) * 250, TrainHistory)
     plt.xlabel("Train time")
     plt.ylabel("Game score")
-    plt.savefig("DCQL_Pong_history.png")
+    plt.savefig(HISTORY_PLOT_PATH)
     plt.show()
 
 

@@ -3,21 +3,19 @@ import sys
 import pygame
 import torch
 
-import DCQL_Agent
-import DCQL_Pong
-from DCQL_TrainAgent import ProcessGameImage, IMG_HISTORY
+from DCQL import agent, MODEL_PATH
+from DCQL import pong
+from DCQL.train import ProcessGameImage, IMG_HISTORY
 
-DCQL_Pong.FPS = 60   # DCQL_TrainAgent eğitim için 0 yapıyor; izlerken normal hız
-
-MODEL_PATH = "DCQL_Pong_model.pt"
+pong.FPS = 60   # train.py eğitim için 0 yapıyor; izlerken normal hız
 
 
 def PlayGame():
-    model = DCQL_Agent.TorchModel().to(DCQL_Agent.device)
-    model.load_state_dict(torch.load(MODEL_PATH, map_location=DCQL_Agent.device))
+    model = agent.TorchModel().to(agent.device)
+    model.load_state_dict(torch.load(MODEL_PATH, map_location=agent.device))
     model.eval()
 
-    TheGame = DCQL_Pong.PongGame()
+    TheGame = pong.PongGame()
     TheGame.InitialDisplay()
 
     [_, ScreenImage] = TheGame.PlayNextMove(0)
@@ -32,7 +30,7 @@ def PlayGame():
 
         # Rastgelelik yok, her zaman en iyi aksiyon
         with torch.no_grad():
-            BestAction = torch.argmax(model(GameState.to(DCQL_Agent.device)), 1).item()
+            BestAction = torch.argmax(model(GameState.to(agent.device)), 1).item()
 
         [Score, ScreenImage] = TheGame.PlayNextMove(BestAction)
         NewGameImage = ProcessGameImage(ScreenImage).unsqueeze(0)
