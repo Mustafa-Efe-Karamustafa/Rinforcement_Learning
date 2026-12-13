@@ -2,8 +2,8 @@
 DCQL (Deep Convolutional Q-Learning) ile Pong.
 
 Proje kök dizininden çalıştır:
-    python -m DCQL.train   # ajanı eğit
-    python -m DCQL.play    # eğitilmiş ajanı izle
+    python -m DCQL.DCQL_TrainAgent   # ajanı eğit
+    python -m DCQL.DCQL_PlayAgent    # eğitilmiş ajanı izle
 
 Eğitilen modeller proje kök dizinindeki models/ klasörüne kaydedilir.
 """
