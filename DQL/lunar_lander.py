@@ -5,6 +5,9 @@ import random
 from time import sleep
 import torch
 from torch import nn
+from pathlib import Path
+
+MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "Lunar_model.pt"
 
 
 
@@ -143,7 +146,8 @@ def run(episodes=1000):
                 # ortalama rekor kırdıysa modeli kaydet (en az 100 episode sonra, kısa ortalamalar yanıltıcı)
                 if len(scores) >= 100 and avg > best_avg:
                     best_avg = avg
-                    torch.save(agent.model.state_dict(), "Lunar_model.pt")
+                    MODEL_PATH.parent.mkdir(exist_ok=True)
+                    torch.save(agent.model.state_dict(), MODEL_PATH)
                     print(f"  -> yeni en iyi model kaydedildi (avg: {best_avg:.1f})")
                 break
 
@@ -161,7 +165,7 @@ if __name__ == '__main__':
     test_env = gym.make("LunarLander-v3",render_mode = "human",continuous=False, gravity=-10.0,
                enable_wind=False, wind_power=15.0, turbulence_power=1.5)  # "human" modunda reset/step otomatik çizer
     agent = DQLAgent(test_env)
-    agent.model.load_state_dict(torch.load("Lunar_model.pt"))
+    agent.model.load_state_dict(torch.load(MODEL_PATH))
     agent.epsilon = 0  # sadece modelin kararları, rastgele hamle yok
 
     state, _ = test_env.reset()

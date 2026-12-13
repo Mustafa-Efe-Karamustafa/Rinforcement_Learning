@@ -77,6 +77,7 @@ def TrainExperiment():
             print("Train time:", i, " Game score:", TheGame.GScore, " Epsilon:", TheAgent.epsilon)
             TrainHistory.append(TheGame.GScore)
 
+    MODEL_PATH.parent.mkdir(exist_ok=True)
     torch.save(TheAgent.model.state_dict(), MODEL_PATH)
 
     plt.plot(np.arange(len(TrainHistory)) * 250, TrainHistory)
