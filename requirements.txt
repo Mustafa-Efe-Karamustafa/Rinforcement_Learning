@@ -1,5 +1,10 @@
 gymnasium
+box2d-py
 torch
+torchvision
+torchinfo
+numpy
+matplotlib
+pygame-ce
 keras
-pygame
 tensorflow
