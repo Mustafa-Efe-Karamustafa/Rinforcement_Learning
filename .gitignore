@@ -1,0 +1,7 @@
+# Model dosyaları
+*.pt
+
+# IDE ve Python �nbelleği
+.idea/
+__pycache__/
+*.pyc
